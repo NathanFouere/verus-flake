@@ -55,12 +55,12 @@
             inherit rust-bin rustup;
             z3 = pkgs.z3.overrideAttrs (finalAttrs: previousAttrs: {
               # https://github.com/verus-lang/verus/blob/main/tools/common/consts.rs
-              version = "4.12.5";
+              version = "4.16.0";
               src = pkgs.fetchFromGitHub {
                 owner = "Z3Prover";
                 repo = "z3";
                 tag = "z3-${finalAttrs.version}";
-                sha256 = "sha256-Qj9w5s02OSMQ2qA7HG7xNqQGaUacA1d4zbOHynq5k+A=";
+                sha256 = "sha256-DnhX3kxggnFmyYwXEPBsBA1rh4oor1oIJR5TMJk/jvc=";
               };
             });
           };

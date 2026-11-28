@@ -17,3 +17,8 @@ as well as through a devshell `devShells.${system}.default`.
 Since we build our own Rust toolchain with
 [rust-overlay](https://github.com/oxalica/rust-overlay),
 `rustup` is not necessary and `verus` works without it.
+
+
+## Fork
+
+It's a fork from https://github.com/stephen-huan/verus-flake and updated copying https://github.com/paulliebsch/verus-flake/tree/master

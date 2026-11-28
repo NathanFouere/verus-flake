@@ -5,15 +5,21 @@
 , rust-bin
 , rustup
 , z3
+, git
+, pkg-config
+, zstd
 }:
 
+# copied on https://github.com/paulliebsch/verus-flake/blob/master/verus.nix
+
 let
-  version = "0.2025.12.19.bd99e83";
+  version = "0.2026.11.22.1ce6a59";
   src = fetchFromGitHub {
     owner = "verus-lang";
     repo = "verus";
     tag = "release/${version}";
-    hash = "sha256-6YGLQ/AxbtrQAJm9jsYGKHjCdh6gs/4gIM2Q+0abOjg=";
+    hash = "sha256-q5hRUxCWp8maT+tN9Gyw1Jhy/uCL42ZlRJd/cW6ku0k=";
+    leaveDotGit = true;
   };
   vargo = rustPlatform.buildRustPackage (finalAttrs: {
     pname = "vargo";
@@ -21,7 +27,7 @@ let
 
     sourceRoot = "source/tools/vargo";
 
-    cargoHash = "sha256-0WJEW3FtoWxMaedqBoCmaS0HLsLjxtBlBClAXcjf/6s=";
+    cargoHash = "sha256-7xawiFVEve86GeOJnqawF1jn8dzk37Nik+YQGTrjKKA=";
 
     meta = meta // { mainProgram = "vargo"; };
   });
@@ -44,11 +50,16 @@ rustPlatform.buildRustPackage {
 
   sourceRoot = "source/source";
 
-  cargoHash = "sha256-OTPCMsgwhRK7LKuO5R2c5wY+T00g1/50tK6ImZ7Y/yw=";
+  cargoHash = "sha256-I0XQX/sunECvapzeekTvpEAv86vXGWqiZiipkr5CPIc=";
 
-  nativeBuildInputs = [ makeBinaryWrapper rust-bin rustup vargo z3 ];
+  nativeBuildInputs = [ makeBinaryWrapper rust-bin rustup vargo z3 git pkg-config ];
 
-  buildInputs = [ rustup z3 ];
+  buildInputs = [ rustup z3 zstd ];
+
+  preBuild = ''
+    export HOME=$TMPDIR
+    git config --global --add safe.directory "*"
+  '';
 
   buildPhase = ''
     runHook preBuild

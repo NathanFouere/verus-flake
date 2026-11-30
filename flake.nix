@@ -65,6 +65,7 @@
             });
           };
           verusfmt = pkgs.callPackage ./verusfmt.nix { };
+          verus-analyzer = pkgs.callPackage ./verus-analyzer.nix { };
         };
 
         formatter.${system} = formatter;

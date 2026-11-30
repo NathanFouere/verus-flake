@@ -21,4 +21,6 @@ Since we build our own Rust toolchain with
 
 ## Fork
 
-It's a fork from https://github.com/stephen-huan/verus-flake and updated copying https://github.com/paulliebsch/verus-flake/tree/master
+It's a fork from https://github.com/stephen-huan/verus-flake and updated copying https://github.com/paulliebsch/verus-flake/tree/master .
+
+The fork also adds verus-analyzer
